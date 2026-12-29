@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code repite componentes que ya tienes: qué me ha funcionado</title>
+<meta name="description" content="Claude Code escribió una segunda tarjeta en un proyecto que ya tenía una. El CSS, las reglas con las que usó el componente que había y una plantilla gratis.">
+<link rel="canonical" href="https://alextornayolle.github.io/claude-code-reuse-components/es/">
+<link rel="alternate" hreflang="en" href="https://alextornayolle.github.io/claude-code-reuse-components/">
+<link rel="alternate" hreflang="es" href="https://alextornayolle.github.io/claude-code-reuse-components/es/">
+<link rel="alternate" hreflang="x-default" href="https://alextornayolle.github.io/claude-code-reuse-components/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code repite componentes que ya tienes: qué me ha funcionado">
+<meta property="og:description" content="Claude Code escribió una segunda tarjeta en un proyecto que ya tenía una. El CSS, las reglas con las que usó el componente que había y una plantilla gratis.">
+<meta property="og:url" content="https://alextornayolle.github.io/claude-code-reuse-components/es/">
+<meta property="og:image" content="https://alextornayolle.github.io/claude-code-reuse-components/img/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude Code repite componentes que ya tienes", "description": "Claude Code escribió una segunda tarjeta en un proyecto que ya tenía una. El CSS, las reglas con las que usó el componente que había y una plantilla gratis.", "inLanguage": "es", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Person", "name": "Alex Tornay", "url": "https://alextornay.gumroad.com/"}, "image": "https://alextornayolle.github.io/claude-code-reuse-components/img/cover.png", "mainEntityOfPage": "https://alextornayolle.github.io/claude-code-reuse-components/es/"}</script>
+</head>
+<body>
+<header><div class="w">
+<a class="lang" href="../" hreflang="en" lang="en">In English</a>
+<div class="intro"><h1>Claude Code repite componentes que ya tienes</h1><p>Las reglas en CLAUDE.md ayudan, pero Claude se las puede saltar. En mi prueba sirvió darle una lista corta de los componentes, con para qué es cada uno, y una regla para que la lea antes de tocar la interfaz. Después añadí un script que compara el CSS nuevo con los componentes que ya existen tras cada cambio.</p></div>
+<div class="stack" aria-hidden="true"><span>.box</span><span>.tile</span><span>.plan</span><span>.card</span></div>
+</div></header>
+<main>
+<p class="by">Alex Tornay, 29 de diciembre de 2026</p>
+<h2>Cómo se ve el problema</h2>
+<p>Le pedí a Claude Code una página de precios para Faro, un proyecto de ejemplo con un archivo de tokens, quince clases y una página terminada. Una de esas clases es una tarjeta. Esta es la tarjeta de Faro y, debajo, en rosa, lo que escribió Claude para la página de precios.</p>
+<pre><b>.card</b>  { display: flex; flex-direction: column;
+         gap: var(--space-4); padding: var(--space-6);
+         border: 1px solid var(--color-border);
+         border-radius: var(--radius-md);
+         background: var(--color-surface); }
+
+<i>.plans</i> { display: grid;
+         border: 1px solid var(--color-border);
+         border-radius: var(--radius-md);
+         background: var(--color-surface); overflow: hidden; }
+<i>.plan</i>  { display: grid; align-content: start;
+         gap: var(--space-4); padding: var(--space-6); }</pre>
+<p>La separación, el relleno, el borde, el radio y el fondo son los mismos, con dos nombres nuevos. Todos los valores salen de un token, así que un linter que busque colores sueltos no encuentra nada, y tú en una captura tampoco. Te enteras cuando alguien cambia <code>.card</code> y la página de precios se queda como estaba.</p>
+<p>Hay quien ha avisado de lo mismo con las reglas ya puestas. <a href="https://github.com/anthropics/claude-code/issues/6810">Un aviso en GitHub</a> habla de CSS nuevo en cada archivo aunque su CLAUDE.md pide reutilizar, y <a href="https://github.com/anthropics/claude-code/issues/40542">otro</a> cuenta lo mismo con funciones. Los dos se cerraron como «no planificados».</p>
+<h2>La misma petición, con reglas y sin ellas</h2>
+<p>Repetí la petición en una copia limpia del proyecto, con las mismas palabras, pero esta vez Claude tenía que leer antes un inventario de los componentes y unas reglas.</p>
+<div class="t"><table><thead><tr><th></th><th>Sin reglas</th><th>Con reglas</th></tr></thead><tbody>
+<tr><th>Clases nuevas</th><td>21</td><td>4</td></tr><tr><th>Reglas CSS nuevas</th><td>46</td><td>10</td></tr><tr><th>Usa la tarjeta que ya había</th><td>No</td><td>Sí</td></tr><tr><th>Colores o medidas sueltos</th><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="pair"><figure><img src="../img/a.jpg" width="1200" height="1500" alt="Página de precios hecha sin reglas: tres planes dentro de una sola caja con borde"><figcaption>Sin reglas</figcaption></figure><figure><img src="../img/b.jpg" width="1200" height="1500" alt="Página de precios hecha con reglas: tres tarjetas separadas que usan el componente que ya existía"><figcaption>Con reglas</figcaption></figure></div>
+<p>Fue un intento de cada tipo en un proyecto de juguete, con una primera versión de las reglas. Enseña lo que puede pasar, no cada cuánto pasa. La página sin reglas es quizá la más vistosa. El código de las dos está <a href="https://github.com/alextornayolle/claude-code-reuse-components/tree/main/attempts">en el repositorio</a>.</p>
+<h2>Escribe para qué sirve cada componente</h2>
+<p>Una hoja de estilos le dice a Claude que <code>.card</code> existe. No le dice que los planes van en tarjetas ni que en este producto no hay sombras. Yo lo apunto en <code>design/system.md</code>, y esta es una parte del de Faro, que está en inglés:</p>
+<pre>| Need             | Use     | Variants       | Do not                   |
+|------------------|---------|----------------|--------------------------|
+| Action           | .button | .button--quiet | Write a new button style |
+| Group of content | .card   | none           | Add shadows or gradients |
+| Status or label  | .badge  | none           | Use it as a button       |
+| Vertical spacing | .stack  | .stack--lg     | Add margins to children  |</pre>
+<p>La columna que más cuenta es la primera. «Agrupar contenido» ayuda a elegir un componente y «caja blanca con borde» no.</p>
+<h2>Añade una regla que mande a Claude a leerlo</h2>
+<p>Guarda esto como <code>.claude/rules/design-system.md</code>. La parte de <code>paths</code> hace que se cargue cuando Claude trabaja con archivos de interfaz, así no ocupa sitio en todas las sesiones.</p>
+<pre class="wrap">---
+paths:
+  - "**/*.{css,scss,html,jsx,tsx,vue,svelte,astro}"
+---
+
+Read design/system.md before you write or change any interface.
+
+- Find the need in the inventory and use the component listed for it.
+- Before you create a class or a component, compare it with the
+  inventory. If it does the same job, or would have the same
+  background, border, radius and padding as an existing one, it is
+  that component or a variant of it.
+- Reuse does not mean making do. An action that deletes data should
+  not look like any other button.
+- If something is missing, say so. Propose the smallest addition and
+  wait for an answer.</pre>
+<h2>Compruébalo después de cada cambio</h2>
+<p>La <a href="https://code.claude.com/docs/en/memory">documentación de Claude Code</a> dice que CLAUDE.md y las reglas son contexto y que nada obliga a cumplirlas. Un hook, en cambio, se ejecuta siempre. Este va en <code>.claude/settings.json</code> y llama a un script después de cada cambio:</p>
+<pre>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/design-check.mjs\" --hook"
+          }
+        ]
+      }
+    ]
+  }
+}</pre>
+<p>Puedes escribir tu propio script o usar el de la plantilla, que compara cada regla nueva con los componentes que tienes. De la primera página de precios dice esto, y a Claude le llega justo después del cambio:</p>
+<pre class="wrap">design-check: 1 problem(s)
+styles/pricing.css:16  .plans repeats .card (same border,
+border-radius and background): use .card, or propose a variant of it</pre>
+<h2>React, Tailwind y Figma</h2>
+<p>El script lee CSS y archivos de React, Vue, Svelte y Astro. Con Tailwind 4 señala también los grupos de clases que repiten un componente. No puede leer tokens que solo estén en una configuración de Tailwind 3 o de JavaScript, y no se conecta a Figma.</p>
+<p>Compara estilos, así que se le escapa una copia con otro aspecto y a veces se queja de algo que está bien. Si usas shadcn o una librería parecida, espera menos: en las pruebas con una aplicación Next.js, Claude encontró los componentes por su cuenta, y las reglas solo evitaron que usara colores ajenos al tema. La plantilla también la hice con Claude.</p>
+</main>
+<section class="kit"><div class="w"><h2>La plantilla</h2><p>Trae el script, las reglas, un instalador que saca un borrador del inventario a partir de tu código, tres comandos para Claude Code y una guía de 4 páginas en español y en inglés. Es gratis, o puedes pagar lo que quieras. Necesitas Claude Code y Node 18 o posterior.</p><a class="btn" href="https://alextornay.gumroad.com/l/claude-code-design-system">Descargar la plantilla gratis</a></div></section>
+<footer><p>Proyecto independiente, sin relación con Anthropic ni con Figma.</p></footer>
+</body>
+</html>

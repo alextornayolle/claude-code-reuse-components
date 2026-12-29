@@ -1,0 +1,6 @@
+{
+  "tokens": ["styles/tokens.css"],
+  "components": ["styles/components.css"],
+  "scan": ["."],
+  "ignore": ["node_modules", "dist", "build", ".git", ".next", "coverage"]
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing - Faro</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="topbar__brand">Faro</span>
+  <nav class="topbar__nav"><a href="index.html">Projects</a><a href="index.html#team">Team</a><a href="pricing.html" aria-current="page">Pricing</a></nav>
+</header>
+<main class="page stack stack--lg">
+  <div class="stack"><h1>Pricing</h1><p class="muted">One price per plan, whatever the number of clients you invite.</p></div>
+
+  <section class="stack" aria-labelledby="plans-title">
+    <h2 id="plans-title">Choose a plan</h2>
+    <p class="muted">Pay yearly and two of the twelve months are free.</p>
+    <div class="switch" role="radiogroup" aria-label="Billing period">
+      <label class="switch__option"><input type="radio" name="billing" value="monthly" checked>Monthly</label>
+      <label class="switch__option"><input type="radio" name="billing" value="yearly">Yearly</label>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">For one person</span>
+        <h3>Solo</h3>
+        <div>
+          <p><span class="price" data-monthly="€12" data-yearly="€10">€12</span> <span class="muted">per month</span></p>
+          <p class="muted" data-monthly="Billed every month" data-yearly="€120 billed once a year">Billed every month</p>
+        </div>
+        <p>Five active projects, with client comments on every round.</p>
+        <a class="button button--quiet" href="#solo">Choose Solo</a>
+      </article>
+      <article class="card">
+        <span class="badge">For small teams</span>
+        <h3>Studio</h3>
+        <div>
+          <p><span class="price" data-monthly="€36" data-yearly="€30">€36</span> <span class="muted">per month</span></p>
+          <p class="muted" data-monthly="Billed every month" data-yearly="€360 billed once a year">Billed every month</p>
+        </div>
+        <p>Unlimited projects for five people, under your own logo.</p>
+        <a class="button" href="#studio">Choose Studio</a>
+      </article>
+      <article class="card">
+        <span class="badge">For several teams</span>
+        <h3>Agency</h3>
+        <div>
+          <p><span class="price" data-monthly="€84" data-yearly="€70">€84</span> <span class="muted">per month</span></p>
+          <p class="muted" data-monthly="Billed every month" data-yearly="€840 billed once a year">Billed every month</p>
+        </div>
+        <p>Room for twenty people, with control over who sees what.</p>
+        <a class="button button--quiet" href="#agency">Choose Agency</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="compare-title">
+    <h2 id="compare-title">Compare plans</h2>
+    <div class="table" role="region" aria-labelledby="compare-title" tabindex="0">
+      <table aria-labelledby="compare-title">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Solo</th><th scope="col">Studio</th><th scope="col">Agency</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">People</th><td>1</td><td>5</td><td>20</td></tr>
+          <tr><th scope="row">Active projects</th><td>5</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">File storage</th><td>10 GB</td><td>200 GB</td><td>1 TB</td></tr>
+          <tr><th scope="row">Client comments</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Your own logo</th><td class="muted">No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Access by project</th><td class="muted">No</td><td class="muted">No</td><td>Yes</td></tr>
+          <tr><th scope="row">Support</th><td>Email</td><td>Email</td><td>Email and phone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about billing</h2>
+    <div class="grid">
+      <div class="stack"><h3>Can I change plans later?</h3><p class="muted">Yes. A bigger plan starts the same day and you pay the difference. A smaller one starts with your next bill.</p></div>
+      <div class="stack"><h3>Do clients need a paid seat?</h3><p class="muted">No. Clients can open a project and leave comments for free. Only the people on your team count.</p></div>
+      <div class="stack"><h3>What happens if I cancel?</h3><p class="muted">Your plan runs until the end of the period you paid for. You can download your files until then.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">More than twenty people?</h2>
+    <p class="muted">Tell us about your team and we will reply with a price.</p>
+    <form class="stack" id="contact-form" method="post">
+      <div class="grid">
+        <div class="field"><label for="name">Name</label><input class="field__input" id="name" name="name" autocomplete="name" required aria-describedby="name-error"><span class="field__error" id="name-error" hidden>Enter your name.</span></div>
+        <div class="field"><label for="email">Work email</label><input class="field__input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="field__error" id="email-error" hidden>Enter an email address, like ana@studio.com.</span></div>
+        <div class="field"><label for="size">Number of people</label><input class="field__input" id="size" name="size" type="number" min="1" inputmode="numeric" required aria-describedby="size-error"><span class="field__error" id="size-error" hidden>Enter a whole number, 1 or more.</span></div>
+      </div>
+      <div class="field"><label for="message">What do you need? (optional)</label><textarea class="field__input" id="message" name="message" rows="4"></textarea></div>
+      <div><button class="button">Ask for a price</button></div>
+      <p class="field__error" id="form-error" role="alert"></p>
+    </form>
+  </section>
+</main>
+<script>
+  const periods = document.querySelectorAll('input[name="billing"]');
+  const showPrices = () => {
+    const period = document.querySelector('input[name="billing"]:checked').value;
+    document.querySelectorAll("[data-monthly]").forEach((el) => { el.textContent = el.dataset[period]; });
+  };
+  periods.forEach((input) => input.addEventListener("change", showPrices));
+  // Browsers can restore the chosen period on reload or when going back.
+  window.addEventListener("pageshow", showPrices);
+
+  const form = document.getElementById("contact-form");
+  const formError = document.getElementById("form-error");
+  const required = [...form.querySelectorAll("[required]")];
+  const validate = (input) => {
+    const valid = input.checkValidity();
+    input.setAttribute("aria-invalid", String(!valid));
+    document.getElementById(`${input.id}-error`).hidden = valid;
+    return valid;
+  };
+  form.noValidate = true;
+  required.forEach((input) => input.addEventListener("input", () => {
+    if (input.getAttribute("aria-invalid") === "true") validate(input);
+  }));
+  form.addEventListener("submit", (event) => {
+    formError.textContent = "";
+    const invalid = required.filter((input) => !validate(input));
+    if (invalid.length) {
+      event.preventDefault();
+      invalid[0].focus();
+    } else if (!form.hasAttribute("action")) {
+      // Set the form's action attribute to the address that receives requests.
+      event.preventDefault();
+      formError.textContent = "Your message was not sent: this form is not connected yet.";
+    }
+  });
+</script>
+</body>
+</html>

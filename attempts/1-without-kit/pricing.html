@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing - Faro</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/pricing.css">
+</head>
+<body>
+<!--
+  Before publishing:
+  - Prices, plan limits and FAQ answers are placeholders. Replace them with the real ones.
+  - The "Choose ..." links point to #solo, #studio and #agency until there is a sign-up page.
+  - The contact form needs an action="..." URL. Until it has one, it tells the visitor nothing was sent.
+-->
+<header class="topbar">
+  <span class="topbar__brand">Faro</span>
+  <nav class="topbar__nav"><a href="index.html">Projects</a><a href="index.html#team">Team</a><a href="pricing.html" aria-current="page">Pricing</a></nav>
+</header>
+<main class="page pricing">
+
+  <section class="rail">
+    <div class="stack">
+      <h1>Pricing</h1>
+      <p class="muted">Each plan is one price for the whole workspace. You don't pay per person.</p>
+      <fieldset class="switch">
+        <legend class="visually-hidden">Billing period</legend>
+        <label class="switch__option"><input class="visually-hidden" type="radio" name="billing" value="monthly" checked>Monthly</label>
+        <label class="switch__option"><input class="visually-hidden" type="radio" name="billing" value="yearly" id="billing-yearly">Yearly</label>
+      </fieldset>
+      <p class="muted small">Pay yearly and twelve months cost the same as ten.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <h2>Solo</h2>
+        <p class="muted">For one person running their own client projects.</p>
+        <div class="price">
+          <p class="price__monthly"><span class="price__amount">€12</span> per month<span class="price__note">Billed every month</span></p>
+          <p class="price__yearly"><span class="price__amount">€10</span> per month<span class="price__note">€120 billed once a year</span></p>
+        </div>
+        <a class="button button--quiet" href="#solo">Choose Solo</a>
+        <ul class="plan__list"><li>1 person</li><li>3 active projects</li><li>10 GB of files</li></ul>
+      </article>
+      <article class="plan plan--tinted">
+        <h2>Studio</h2>
+        <p class="muted">For a small team sharing projects and client reviews.</p>
+        <div class="price">
+          <p class="price__monthly"><span class="price__amount">€36</span> per month<span class="price__note">Billed every month</span></p>
+          <p class="price__yearly"><span class="price__amount">€30</span> per month<span class="price__note">€360 billed once a year</span></p>
+        </div>
+        <a class="button" href="#studio">Choose Studio</a>
+        <ul class="plan__list"><li>Up to 10 people</li><li>25 active projects</li><li>200 GB of files</li></ul>
+      </article>
+      <article class="plan">
+        <h2>Agency</h2>
+        <p class="muted">For several teams with many clients at once.</p>
+        <div class="price">
+          <p class="price__monthly"><span class="price__amount">€96</span> per month<span class="price__note">Billed every month</span></p>
+          <p class="price__yearly"><span class="price__amount">€80</span> per month<span class="price__note">€960 billed once a year</span></p>
+        </div>
+        <a class="button button--quiet" href="#agency">Choose Agency</a>
+        <ul class="plan__list"><li>Up to 40 people</li><li>Unlimited active projects</li><li>1 TB of files</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2 id="compare">Compare plans</h2>
+    <div class="compare-scroll" role="region" aria-labelledby="compare" tabindex="0">
+      <table class="compare" aria-labelledby="compare">
+        <thead>
+          <tr><td></td><th scope="col">Solo</th><th scope="col">Studio</th><th scope="col">Agency</th></tr>
+        </thead>
+        <tbody>
+          <tr class="compare__group"><th scope="rowgroup">Projects</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Active projects</th><td>3</td><td>25</td><td>Unlimited</td></tr>
+          <tr><th scope="row">File storage</th><td>10 GB</td><td>200 GB</td><td>1 TB</td></tr>
+          <tr><th scope="row">Project templates</th><td class="muted">No</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="compare__group"><th scope="rowgroup">Client reviews</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Client comments</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Rounds per project</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Your logo on client pages</th><td class="muted">No</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="compare__group"><th scope="rowgroup">Team</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">People</th><td>1</td><td>10</td><td>40</td></tr>
+          <tr><th scope="row">Access by project</th><td class="muted">No</td><td class="muted">No</td><td>Yes</td></tr>
+          <tr><th scope="row">Support</th><td>Email</td><td>Email</td><td>Email and phone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rail">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div class="stack"><h3>Can I change plan later?</h3><p class="muted">Yes. Moving up starts straight away and you pay the difference. Moving down starts with your next bill.</p></div>
+      <div class="stack"><h3>Do clients need a paid seat?</h3><p class="muted">No. Clients open a link to see the work and leave comments. They don't count towards your plan's people.</p></div>
+      <div class="stack"><h3>What if we reach a limit?</h3><p class="muted">Your existing projects stay open. To add another, archive a finished one or move up a plan.</p></div>
+      <div class="stack"><h3>How does yearly billing work?</h3><p class="muted">You make one payment for twelve months, at the price of ten. It renews on the same date each year.</p></div>
+    </div>
+  </section>
+
+  <section class="rail" id="large-teams">
+    <div class="stack">
+      <h2>More than 40 people?</h2>
+      <p class="muted">Tell us about your team and we'll work out a price with you.</p>
+    </div>
+    <form class="card contact" id="contact-form" method="post">
+      <div class="field">
+        <label for="contact-name">Name</label>
+        <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error" data-error="Enter your name.">
+        <p class="field__error" id="contact-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="contact-email">Work email</label>
+        <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" data-error="Enter an email address, like name@company.com.">
+        <p class="field__error" id="contact-email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="contact-company">Company</label>
+        <input class="field__input" id="contact-company" name="company" type="text" autocomplete="organization" required aria-describedby="contact-company-error" data-error="Enter your company's name.">
+        <p class="field__error" id="contact-company-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="contact-people">Number of people, roughly</label>
+        <input class="field__input" id="contact-people" name="people" type="number" inputmode="numeric" min="1" required aria-describedby="contact-people-error" data-error="Enter a whole number, like 60.">
+        <p class="field__error" id="contact-people-error" hidden></p>
+      </div>
+      <div class="field contact__wide">
+        <label for="contact-message">What do you need? <span class="muted">(optional)</span></label>
+        <textarea class="field__input" id="contact-message" name="message" rows="4"></textarea>
+      </div>
+      <div class="contact__wide contact__send">
+        <button class="button">Send message</button>
+        <p id="contact-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+<script>
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("contact-status");
+  const fields = [...form.querySelectorAll("[data-error]")];
+
+  function check(input) {
+    const valid = input.checkValidity() && input.value.trim() !== "";
+    const error = document.getElementById(input.id + "-error");
+    error.textContent = valid ? "" : input.dataset.error;
+    error.hidden = valid;
+    input.setAttribute("aria-invalid", String(!valid));
+    return valid;
+  }
+
+  form.noValidate = true;
+  fields.forEach((input) => input.addEventListener("input", () => {
+    if (input.getAttribute("aria-invalid") === "true") check(input);
+  }));
+
+  form.addEventListener("submit", (event) => {
+    status.textContent = "";
+    const invalid = fields.filter((input) => !check(input));
+    if (invalid.length) {
+      event.preventDefault();
+      invalid[0].focus();
+    } else if (!form.hasAttribute("action")) {
+      event.preventDefault();
+      status.textContent = "Your message was not sent. This form isn't connected yet.";
+    }
+  });
+</script>
+</body>
+</html>

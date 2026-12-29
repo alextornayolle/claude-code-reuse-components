@@ -1,0 +1,64 @@
+/* Pricing page. Uses tokens.css and builds on components.css. */
+.pricing { --rail: 14rem; display: flex; flex-direction: column; gap: var(--space-16); }
+.small { font-size: var(--text-sm); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Heading on the left, content on the right. The table's first column matches the rail. */
+.rail { display: grid; gap: var(--space-8); }
+.rail > * { min-width: 0; }
+
+.switch { display: grid; grid-template-columns: 1fr 1fr; max-width: 20rem; margin: 0; padding: var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.switch__option { position: relative; display: flex; align-items: center; justify-content: center; min-height: 2.75rem; border-radius: var(--radius-sm); cursor: pointer; }
+.switch__option:hover { background: var(--color-accent-soft); }
+.switch__option:has(:checked) { background: var(--color-primary); color: var(--color-on-primary); }
+.switch__option:has(:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.plans { display: grid; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); overflow: hidden; }
+.plan { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-6); }
+.plan + .plan { border-top: 1px solid var(--color-border); }
+.plan--tinted { background: var(--color-accent-soft); }
+.plan--tinted .muted, .plan--tinted .price__note { color: var(--color-text); }
+.plan__list { display: grid; align-content: start; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+.price__amount { font-size: var(--text-2xl); line-height: 1.2; }
+.price__note { display: block; color: var(--color-text-muted); font-size: var(--text-sm); }
+.price__yearly, .pricing:has(#billing-yearly:checked) .price__monthly { display: none; }
+.pricing:has(#billing-yearly:checked) .price__yearly { display: block; }
+
+.compare-scroll { overflow-x: auto; }
+.compare-scroll:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.compare { width: 100%; min-width: 20rem; border-collapse: collapse; table-layout: fixed; font-size: var(--text-sm); }
+.compare th, .compare td { padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; font-weight: 400; }
+.compare tr > :first-child { width: 31%; padding-left: 0; }
+.compare tr > :nth-child(3) { background: var(--color-accent-soft); }
+.compare thead th, .compare__group th { font-family: var(--font-heading); }
+.compare thead th { font-size: var(--text-md); }
+.compare .compare__group > * { padding-top: var(--space-8); }
+
+.faq { display: grid; gap: var(--space-8); }
+.faq .stack { gap: var(--space-2); }
+
+.contact { display: grid; align-items: start; gap: var(--space-6); }
+.contact textarea { resize: vertical; }
+.contact [aria-invalid="true"] { border-color: var(--color-danger); }
+.contact__send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+
+@media (min-width: 44rem) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
+  .plan { grid-row: span 5; grid-template-rows: subgrid; }
+  .plan + .plan { border-top: 0; border-left: 1px solid var(--color-border); }
+  .compare { font-size: var(--text-md); }
+  .compare th, .compare td { padding-inline: var(--space-6); }
+  .compare thead th { font-size: var(--text-lg); }
+  .faq, .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact__wide { grid-column: 1 / -1; }
+}
+
+@media (min-width: 64rem) {
+  .rail { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .compare tr > :first-child { width: calc(var(--rail) + var(--space-8)); }
+}
+
+@media (forced-colors: active) {
+  .switch__option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
